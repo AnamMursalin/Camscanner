@@ -1,0 +1,10 @@
+method                         SSIM   PSNR  ink F1  OCR sim    time
+raw photo                     0.823  14.68       -    41.8%     1ms
+CLAHE (baseline)              0.718  13.35       -    42.4%     3ms
+ours w/o shadow removal       0.823  13.70       -        -    18ms
+ours gray                     0.933  20.28       -    64.0%    65ms
+global Otsu (baseline)        0.688   9.30   0.438    36.4%     2ms
+adaptive mean (baseline)      0.830  12.64   0.595    41.4%     5ms
+ours w/o denoise              0.876  15.05   0.682        -   135ms
+ours with Otsu                0.866  14.15   0.662        -    50ms
+ours B&W                      0.875  15.49   0.685    48.6%   130ms

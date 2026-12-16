@@ -1,0 +1,51 @@
+[
+ {
+  "input": "blank_white.png",
+  "status": "failed",
+  "error": "blank_white.png: image is blank or uniform, no document visible",
+  "seconds": 0.05
+ },
+ {
+  "input": "empty.png",
+  "status": "failed",
+  "error": "empty.png: not a readable image (UnidentifiedImageError)",
+  "seconds": 0.07
+ },
+ {
+  "input": "good_page.jpg",
+  "status": "ok",
+  "output": "output/batch_bad/good_page_color.jpg",
+  "detect_method": "lines",
+  "detect_confidence": 0.846,
+  "paper": "",
+  "rotation_deg": 0,
+  "skew_deg": -0.0,
+  "orientation_method": "own",
+  "warnings": "",
+  "seconds": 0.42
+ },
+ {
+  "input": "half_file.jpg",
+  "status": "failed",
+  "error": "half_file.jpg: not a readable image (OSError)",
+  "seconds": 0.02
+ },
+ {
+  "input": "notes_renamed.jpg",
+  "status": "failed",
+  "error": "notes_renamed.jpg: not a readable image (UnidentifiedImageError)",
+  "seconds": 0.07
+ },
+ {
+  "input": "report.docx",
+  "status": "failed",
+  "error": "report.docx: unsupported format '.docx'",
+  "seconds": 0.0
+ },
+ {
+  "input": "tiny.png",
+  "status": "failed",
+  "error": "tiny.png: too small (60x80), need at least 200px per side",
+  "seconds": 0.02
+ }
+]

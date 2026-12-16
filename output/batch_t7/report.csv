@@ -1,0 +1,42 @@
+input,part,status,output,detect_method,detect_confidence,paper,rotation_deg,skew_deg,orientation_method,sharpness,glare_pct,blank,duplicate_of,warnings,error,seconds
+labels.json,,failed,,,,,,,,,,,,,labels.json: unsupported format '.json',0.0
+syn_001.jpg,1/1,warning,output/batch_t7/syn_001_gray.jpg,lines,0.847,A4,90,-0.0,own,0.225,3.88,False,,glare covers 3.9% of the page,,2.53
+syn_002.jpg,1/1,ok,output/batch_t7/syn_002_gray.jpg,lines,0.974,A4,0,-0.0,own,0.202,0.0,False,,,,2.22
+syn_003.jpg,1/1,warning,output/batch_t7/syn_003_gray.jpg,lines,0.873,A4,0,-0.0,own,0.057,0.0,False,,"photo looks blurry (sharpness 0.06), consider retaking",,2.16
+syn_004.jpg,1/1,ok,output/batch_t7/syn_004_gray.jpg,edges_gradient,0.966,A4,0,-0.0,own,0.178,0.0,False,,,,2.72
+syn_005.jpg,1/1,ok,output/batch_t7/syn_005_gray.jpg,edges_gradient,0.86,Letter,0,-0.1,own,0.282,0.0,False,,,,2.24
+syn_006.jpg,1/1,ok,output/batch_t7/syn_006_gray.jpg,lines,0.865,,270,-0.0,own,0.238,0.21,False,,,,2.25
+syn_007.jpg,1/1,ok,output/batch_t7/syn_007_gray.jpg,edges_gradient,0.606,Letter,0,-0.4,own,0.182,0.0,False,,,,3.24
+syn_008.jpg,1/1,ok,output/batch_t7/syn_008_gray.jpg,lines,0.91,A4,0,-0.1,own,0.232,0.0,False,,,,2.82
+syn_009.jpg,1/1,ok,output/batch_t7/syn_009_gray.jpg,edges_gradient,0.955,A4,270,-0.0,own,0.174,0.47,False,,,,2.57
+syn_010.jpg,1/1,ok,output/batch_t7/syn_010_gray.jpg,edges_gradient,0.893,A4,180,-0.1,own,0.247,0.0,False,,,,1.92
+syn_011.jpg,1/1,ok,output/batch_t7/syn_011_gray.jpg,edges_median,0.975,,270,-0.0,own,0.169,0.0,False,,,,2.24
+syn_012.jpg,1/1,ok,output/batch_t7/syn_012_gray.jpg,paper,0.982,,270,-0.0,own,0.151,0.0,False,,,,3.06
+syn_013.jpg,1/1,warning,output/batch_t7/syn_013_gray.jpg,lines,0.944,A4,0,-0.2,own,0.061,0.0,False,,"photo looks blurry (sharpness 0.06), consider retaking",,3.0
+syn_014.jpg,1/1,ok,output/batch_t7/syn_014_gray.jpg,lines,0.879,,0,-0.3,own,0.26,0.0,False,,,,2.38
+syn_015.jpg,1/1,warning,output/batch_t7/syn_015_gray.jpg,paper,0.926,Letter,0,0.2,own,0.194,2.6,False,,glare covers 2.6% of the page,,2.24
+syn_016.jpg,1/1,warning,output/batch_t7/syn_016_gray.jpg,lines,0.926,A4,0,-0.2,own,0.056,0.0,False,,"photo looks blurry (sharpness 0.06), consider retaking",,2.14
+syn_017.jpg,1/1,ok,output/batch_t7/syn_017_gray.jpg,edges_median,0.93,A4,0,0.1,own,0.193,0.0,False,,,,2.33
+syn_018.jpg,1/1,ok,output/batch_t7/syn_018_gray.jpg,edges_gradient,0.718,,0,2.4,own,0.194,0.0,False,,,,2.91
+syn_019.jpg,1/1,warning,output/batch_t7/syn_019_gray.jpg,lines,0.912,Letter,180,-0.0,own,0.063,3.3,False,,"photo looks blurry (sharpness 0.06), consider retaking; glare covers 3.3% of the page",,2.16
+syn_020.jpg,1/1,warning,output/batch_t7/syn_020_gray.jpg,edges_gradient,0.945,Letter,0,-0.1,own,0.08,6.35,False,,"photo looks blurry (sharpness 0.08), consider retaking; glare covers 6.3% of the page",,2.38
+syn_021.jpg,1/1,ok,output/batch_t7/syn_021_gray.jpg,lines,0.709,Letter,0,0.2,own,0.264,0.0,False,,,,2.07
+syn_022.jpg,1/1,warning,output/batch_t7/syn_022_gray.jpg,paper,0.907,A4,180,0.2,own,0.064,0.59,False,,"photo looks blurry (sharpness 0.06), consider retaking; glare covers 0.6% of the page",,1.94
+syn_023.jpg,1/1,ok,output/batch_t7/syn_023_gray.jpg,lines,0.868,A4,0,-0.1,own,0.222,0.0,False,,,,2.39
+syn_024.jpg,1/1,ok,output/batch_t7/syn_024_gray.jpg,lines,0.945,A4,0,-0.2,own,0.222,0.25,False,,,,2.97
+syn_025.jpg,1/1,ok,output/batch_t7/syn_025_gray.jpg,lines,0.966,A4,180,-0.0,own,0.178,0.0,False,,,,2.23
+syn_026.jpg,1/1,ok,output/batch_t7/syn_026_gray.jpg,lines,0.867,Letter,270,-0.0,own,0.202,0.0,False,,,,1.97
+syn_027.jpg,1/1,warning,output/batch_t7/syn_027_gray.jpg,lines,0.926,A4,90,-0.1,own,0.198,2.2,False,,glare covers 2.2% of the page,,2.46
+syn_028.jpg,1/1,ok,output/batch_t7/syn_028_gray.jpg,edges_median,0.879,,0,-0.0,own,0.211,0.0,False,,,,1.68
+syn_029.jpg,1/1,warning,output/batch_t7/syn_029_gray.jpg,edges_gradient,0.973,A4,0,-0.0,own,0.048,0.0,False,,"photo looks blurry (sharpness 0.05), consider retaking",,3.1
+syn_030.jpg,1/1,ok,output/batch_t7/syn_030_gray.jpg,lines,0.865,,0,-0.2,own,0.228,0.0,False,,,,1.7
+syn_031.jpg,1/1,ok,output/batch_t7/syn_031_gray.jpg,lines,0.89,A4,0,-0.2,own,0.196,0.0,False,,,,1.99
+syn_032.jpg,1/1,ok,output/batch_t7/syn_032_gray.jpg,lines,0.851,,0,-0.0,own,0.195,0.31,False,,,,2.55
+syn_033.jpg,1/1,warning,output/batch_t7/syn_033_gray.jpg,lines,0.968,A4,0,0.2,own,0.169,8.51,False,,glare covers 8.5% of the page,,2.75
+syn_034.jpg,1/1,warning,output/batch_t7/syn_034_gray.jpg,lines,0.89,A4,90,-0.0,own,0.084,0.0,False,,"photo looks blurry (sharpness 0.08), consider retaking",,2.06
+syn_035.jpg,1/1,warning,output/batch_t7/syn_035_gray.jpg,lines,0.958,,270,0.3,own,0.085,0.0,False,,"photo looks blurry (sharpness 0.09), consider retaking",,2.33
+syn_036.jpg,1/1,warning,output/batch_t7/syn_036_gray.jpg,lines,0.994,Letter,270,0.2,own,0.053,0.0,False,,"photo looks blurry (sharpness 0.05), consider retaking",,2.63
+syn_037.jpg,1/1,ok,output/batch_t7/syn_037_gray.jpg,lines,0.87,A4,0,0.3,own,0.224,0.0,False,,,,1.69
+syn_038.jpg,1/1,ok,output/batch_t7/syn_038_gray.jpg,edges_gradient,0.912,Letter,180,-0.0,own,0.216,0.0,False,,,,1.89
+syn_039.jpg,1/1,warning,output/batch_t7/syn_039_gray.jpg,lines,0.888,,0,0.3,own,0.104,4.29,False,,"photo looks blurry (sharpness 0.10), consider retaking; glare covers 4.3% of the page",,1.25
+syn_040.jpg,1/1,ok,output/batch_t7/syn_040_gray.jpg,lines,0.986,A4,0,-0.0,own,0.151,0.0,False,,,,2.03

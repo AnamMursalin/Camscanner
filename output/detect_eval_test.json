@@ -1,0 +1,1382 @@
+{
+ "baseline": [
+  {
+   "file": "syn_001.jpg",
+   "tags": [
+    "diagram",
+    "bg_light",
+    "rot270",
+    "occlusion",
+    "uneven_light",
+    "glare"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.2112,
+   "corner_err": 0.646,
+   "success": false,
+   "seconds": 0.014
+  },
+  {
+   "file": "syn_002.jpg",
+   "tags": [
+    "handwritten",
+    "bg_fabric",
+    "rot0",
+    "noise"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.3346,
+   "corner_err": 0.4191,
+   "success": false,
+   "seconds": 0.015
+  },
+  {
+   "file": "syn_003.jpg",
+   "tags": [
+    "handwritten",
+    "bg_fabric",
+    "rot0",
+    "occlusion",
+    "blur"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.2652,
+   "corner_err": 0.5373,
+   "success": false,
+   "seconds": 0.015
+  },
+  {
+   "file": "syn_004.jpg",
+   "tags": [
+    "diagram",
+    "bg_dark",
+    "rot0",
+    "shadow"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.3569,
+   "corner_err": 0.3948,
+   "success": false,
+   "seconds": 0.012
+  },
+  {
+   "file": "syn_005.jpg",
+   "tags": [
+    "handwritten",
+    "bg_fabric",
+    "rot0",
+    "occlusion",
+    "shadow",
+    "uneven_light"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.2325,
+   "corner_err": 0.6169,
+   "success": false,
+   "seconds": 0.014
+  },
+  {
+   "file": "syn_006.jpg",
+   "tags": [
+    "handwritten",
+    "bg_dark",
+    "rot90",
+    "occlusion",
+    "shadow",
+    "uneven_light"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.2347,
+   "corner_err": 0.5863,
+   "success": false,
+   "seconds": 0.012
+  },
+  {
+   "file": "syn_007.jpg",
+   "tags": [
+    "form",
+    "bg_light",
+    "rot0",
+    "occlusion",
+    "shadow"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.0811,
+   "corner_err": 0.3837,
+   "success": false,
+   "seconds": 0.014
+  },
+  {
+   "file": "syn_008.jpg",
+   "tags": [
+    "form",
+    "bg_light",
+    "rot0",
+    "uneven_light"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.1214,
+   "corner_err": 0.3602,
+   "success": false,
+   "seconds": 0.014
+  },
+  {
+   "file": "syn_009.jpg",
+   "tags": [
+    "diagram",
+    "bg_fabric",
+    "rot90",
+    "shadow"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 1.0,
+   "corner_err": 0.001,
+   "success": true,
+   "seconds": 0.012
+  },
+  {
+   "file": "syn_010.jpg",
+   "tags": [
+    "form",
+    "bg_wood",
+    "rot180",
+    "occlusion",
+    "shadow",
+    "noise"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 1.0,
+   "corner_err": 0.0012,
+   "success": true,
+   "seconds": 0.014
+  },
+  {
+   "file": "syn_011.jpg",
+   "tags": [
+    "diagram",
+    "bg_dark",
+    "rot90"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 1.0,
+   "corner_err": 0.001,
+   "success": true,
+   "seconds": 0.012
+  },
+  {
+   "file": "syn_012.jpg",
+   "tags": [
+    "diagram",
+    "bg_wood",
+    "rot90",
+    "occlusion",
+    "uneven_light"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.9936,
+   "corner_err": 0.001,
+   "success": true,
+   "seconds": 0.013
+  },
+  {
+   "file": "syn_013.jpg",
+   "tags": [
+    "printed",
+    "bg_wood",
+    "rot0",
+    "occlusion",
+    "shadow",
+    "uneven_light",
+    "blur"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.4879,
+   "corner_err": 0.2162,
+   "success": false,
+   "seconds": 0.012
+  },
+  {
+   "file": "syn_014.jpg",
+   "tags": [
+    "printed",
+    "bg_wood",
+    "rot0"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.227,
+   "corner_err": 0.6582,
+   "success": false,
+   "seconds": 0.013
+  },
+  {
+   "file": "syn_015.jpg",
+   "tags": [
+    "diagram",
+    "bg_dark",
+    "rot0",
+    "uneven_light"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.9962,
+   "corner_err": 0.0017,
+   "success": true,
+   "seconds": 0.012
+  },
+  {
+   "file": "syn_016.jpg",
+   "tags": [
+    "diagram",
+    "bg_fabric",
+    "rot0",
+    "occlusion",
+    "shadow",
+    "uneven_light",
+    "noise",
+    "blur"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.3286,
+   "corner_err": 0.4001,
+   "success": false,
+   "seconds": 0.013
+  },
+  {
+   "file": "syn_017.jpg",
+   "tags": [
+    "printed",
+    "bg_wood",
+    "rot0",
+    "shadow",
+    "noise"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.988,
+   "corner_err": 0.0016,
+   "success": true,
+   "seconds": 0.013
+  },
+  {
+   "file": "syn_018.jpg",
+   "tags": [
+    "handwritten",
+    "bg_light",
+    "rot0"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.3438,
+   "corner_err": 0.3757,
+   "success": false,
+   "seconds": 0.014
+  },
+  {
+   "file": "syn_019.jpg",
+   "tags": [
+    "printed",
+    "bg_dark",
+    "rot180",
+    "shadow",
+    "glare",
+    "noise",
+    "blur"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.0,
+   "corner_err": 0.7557,
+   "success": false,
+   "seconds": 0.013
+  },
+  {
+   "file": "syn_020.jpg",
+   "tags": [
+    "form",
+    "bg_light",
+    "rot0",
+    "uneven_light",
+    "blur"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.9932,
+   "corner_err": 0.0014,
+   "success": true,
+   "seconds": 0.011
+  },
+  {
+   "file": "syn_021.jpg",
+   "tags": [
+    "form",
+    "bg_light",
+    "rot0",
+    "shadow",
+    "uneven_light"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.1255,
+   "corner_err": 0.3552,
+   "success": false,
+   "seconds": 0.012
+  },
+  {
+   "file": "syn_022.jpg",
+   "tags": [
+    "diagram",
+    "bg_wood",
+    "rot180",
+    "shadow",
+    "glare",
+    "noise",
+    "blur"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.9931,
+   "corner_err": 0.0016,
+   "success": true,
+   "seconds": 0.011
+  },
+  {
+   "file": "syn_023.jpg",
+   "tags": [
+    "diagram",
+    "bg_light",
+    "rot0",
+    "shadow"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.22,
+   "corner_err": 0.6243,
+   "success": false,
+   "seconds": 0.012
+  },
+  {
+   "file": "syn_024.jpg",
+   "tags": [
+    "printed",
+    "bg_light",
+    "rot0",
+    "occlusion",
+    "uneven_light"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.3616,
+   "corner_err": 0.3631,
+   "success": false,
+   "seconds": 0.015
+  },
+  {
+   "file": "syn_025.jpg",
+   "tags": [
+    "printed",
+    "bg_fabric",
+    "rot180",
+    "occlusion",
+    "uneven_light"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.3622,
+   "corner_err": 0.3378,
+   "success": false,
+   "seconds": 0.015
+  },
+  {
+   "file": "syn_026.jpg",
+   "tags": [
+    "diagram",
+    "bg_fabric",
+    "rot90",
+    "uneven_light",
+    "noise"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.0134,
+   "corner_err": 0.4553,
+   "success": false,
+   "seconds": 0.014
+  },
+  {
+   "file": "syn_027.jpg",
+   "tags": [
+    "form",
+    "bg_dark",
+    "rot270",
+    "occlusion",
+    "shadow",
+    "uneven_light",
+    "noise"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.1238,
+   "corner_err": 0.3551,
+   "success": false,
+   "seconds": 0.014
+  },
+  {
+   "file": "syn_028.jpg",
+   "tags": [
+    "printed",
+    "bg_fabric",
+    "rot0",
+    "occlusion",
+    "uneven_light"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 1.0,
+   "corner_err": 0.0014,
+   "success": true,
+   "seconds": 0.012
+  },
+  {
+   "file": "syn_029.jpg",
+   "tags": [
+    "handwritten",
+    "bg_light",
+    "rot0",
+    "occlusion",
+    "uneven_light",
+    "noise",
+    "blur"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.5683,
+   "corner_err": 0.1807,
+   "success": false,
+   "seconds": 0.017
+  },
+  {
+   "file": "syn_030.jpg",
+   "tags": [
+    "diagram",
+    "bg_fabric",
+    "rot0",
+    "shadow"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 1.0,
+   "corner_err": 0.001,
+   "success": true,
+   "seconds": 0.011
+  },
+  {
+   "file": "syn_031.jpg",
+   "tags": [
+    "printed",
+    "bg_wood",
+    "rot0"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 1.0,
+   "corner_err": 0.0006,
+   "success": true,
+   "seconds": 0.013
+  },
+  {
+   "file": "syn_032.jpg",
+   "tags": [
+    "diagram",
+    "bg_fabric",
+    "rot0",
+    "occlusion",
+    "shadow",
+    "uneven_light"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.2468,
+   "corner_err": 0.5606,
+   "success": false,
+   "seconds": 0.012
+  },
+  {
+   "file": "syn_033.jpg",
+   "tags": [
+    "diagram",
+    "bg_light",
+    "rot0",
+    "uneven_light"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.0,
+   "corner_err": 0.57,
+   "success": false,
+   "seconds": 0.015
+  },
+  {
+   "file": "syn_034.jpg",
+   "tags": [
+    "diagram",
+    "bg_light",
+    "rot270",
+    "shadow",
+    "uneven_light",
+    "blur"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.0133,
+   "corner_err": 0.4554,
+   "success": false,
+   "seconds": 0.011
+  },
+  {
+   "file": "syn_035.jpg",
+   "tags": [
+    "form",
+    "bg_dark",
+    "rot90",
+    "occlusion",
+    "shadow",
+    "noise",
+    "blur"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.0,
+   "corner_err": 0.6052,
+   "success": false,
+   "seconds": 0.014
+  },
+  {
+   "file": "syn_036.jpg",
+   "tags": [
+    "printed",
+    "bg_wood",
+    "rot90",
+    "blur"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 1.0,
+   "corner_err": 0.0012,
+   "success": true,
+   "seconds": 0.014
+  },
+  {
+   "file": "syn_037.jpg",
+   "tags": [
+    "printed",
+    "bg_fabric",
+    "rot0",
+    "occlusion",
+    "shadow",
+    "uneven_light",
+    "noise"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.2326,
+   "corner_err": 0.6186,
+   "success": false,
+   "seconds": 0.012
+  },
+  {
+   "file": "syn_038.jpg",
+   "tags": [
+    "printed",
+    "bg_dark",
+    "rot180",
+    "shadow",
+    "uneven_light",
+    "noise"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.0018,
+   "corner_err": 0.5116,
+   "success": false,
+   "seconds": 0.014
+  },
+  {
+   "file": "syn_039.jpg",
+   "tags": [
+    "form",
+    "bg_dark",
+    "rot0",
+    "shadow",
+    "uneven_light",
+    "blur"
+   ],
+   "method": "baseline",
+   "found": true,
+   "confidence": 1.0,
+   "iou": 0.9917,
+   "corner_err": 0.0015,
+   "success": true,
+   "seconds": 0.013
+  },
+  {
+   "file": "syn_040.jpg",
+   "tags": [
+    "diagram",
+    "bg_wood",
+    "rot0",
+    "shadow",
+    "noise"
+   ],
+   "method": "baseline",
+   "found": false,
+   "confidence": 0.0,
+   "iou": 0.5128,
+   "corner_err": 0.1984,
+   "success": false,
+   "seconds": 0.012
+  }
+ ],
+ "ours": [
+  {
+   "file": "syn_001.jpg",
+   "tags": [
+    "diagram",
+    "bg_light",
+    "rot270",
+    "occlusion",
+    "uneven_light",
+    "glare"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.811,
+   "iou": 0.9899,
+   "corner_err": 0.0025,
+   "success": true,
+   "seconds": 0.337
+  },
+  {
+   "file": "syn_002.jpg",
+   "tags": [
+    "handwritten",
+    "bg_fabric",
+    "rot0",
+    "noise"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.974,
+   "iou": 0.9947,
+   "corner_err": 0.0014,
+   "success": true,
+   "seconds": 0.163
+  },
+  {
+   "file": "syn_003.jpg",
+   "tags": [
+    "handwritten",
+    "bg_fabric",
+    "rot0",
+    "occlusion",
+    "blur"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.873,
+   "iou": 0.9959,
+   "corner_err": 0.0016,
+   "success": true,
+   "seconds": 0.164
+  },
+  {
+   "file": "syn_004.jpg",
+   "tags": [
+    "diagram",
+    "bg_dark",
+    "rot0",
+    "shadow"
+   ],
+   "method": "edges_gradient",
+   "found": true,
+   "confidence": 0.966,
+   "iou": 1.0,
+   "corner_err": 0.0008,
+   "success": true,
+   "seconds": 0.146
+  },
+  {
+   "file": "syn_005.jpg",
+   "tags": [
+    "handwritten",
+    "bg_fabric",
+    "rot0",
+    "occlusion",
+    "shadow",
+    "uneven_light"
+   ],
+   "method": "edges_gradient",
+   "found": true,
+   "confidence": 0.86,
+   "iou": 1.0,
+   "corner_err": 0.0015,
+   "success": true,
+   "seconds": 0.2
+  },
+  {
+   "file": "syn_006.jpg",
+   "tags": [
+    "handwritten",
+    "bg_dark",
+    "rot90",
+    "occlusion",
+    "shadow",
+    "uneven_light"
+   ],
+   "method": "edges_gradient",
+   "found": true,
+   "confidence": 0.855,
+   "iou": 0.9961,
+   "corner_err": 0.0012,
+   "success": true,
+   "seconds": 0.164
+  },
+  {
+   "file": "syn_007.jpg",
+   "tags": [
+    "form",
+    "bg_light",
+    "rot0",
+    "occlusion",
+    "shadow"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.925,
+   "iou": 0.9926,
+   "corner_err": 0.0019,
+   "success": true,
+   "seconds": 0.201
+  },
+  {
+   "file": "syn_008.jpg",
+   "tags": [
+    "form",
+    "bg_light",
+    "rot0",
+    "uneven_light"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.901,
+   "iou": 0.9965,
+   "corner_err": 0.002,
+   "success": true,
+   "seconds": 0.18
+  },
+  {
+   "file": "syn_009.jpg",
+   "tags": [
+    "diagram",
+    "bg_fabric",
+    "rot90",
+    "shadow"
+   ],
+   "method": "edges_median",
+   "found": true,
+   "confidence": 0.955,
+   "iou": 1.0,
+   "corner_err": 0.001,
+   "success": true,
+   "seconds": 0.16
+  },
+  {
+   "file": "syn_010.jpg",
+   "tags": [
+    "form",
+    "bg_wood",
+    "rot180",
+    "occlusion",
+    "shadow",
+    "noise"
+   ],
+   "method": "edges_gradient",
+   "found": true,
+   "confidence": 0.893,
+   "iou": 1.0,
+   "corner_err": 0.0017,
+   "success": true,
+   "seconds": 0.173
+  },
+  {
+   "file": "syn_011.jpg",
+   "tags": [
+    "diagram",
+    "bg_dark",
+    "rot90"
+   ],
+   "method": "edges_median",
+   "found": true,
+   "confidence": 0.975,
+   "iou": 1.0,
+   "corner_err": 0.001,
+   "success": true,
+   "seconds": 0.156
+  },
+  {
+   "file": "syn_012.jpg",
+   "tags": [
+    "diagram",
+    "bg_wood",
+    "rot90",
+    "occlusion",
+    "uneven_light"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.981,
+   "iou": 0.9935,
+   "corner_err": 0.0022,
+   "success": true,
+   "seconds": 0.183
+  },
+  {
+   "file": "syn_013.jpg",
+   "tags": [
+    "printed",
+    "bg_wood",
+    "rot0",
+    "occlusion",
+    "shadow",
+    "uneven_light",
+    "blur"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.944,
+   "iou": 0.9931,
+   "corner_err": 0.0019,
+   "success": true,
+   "seconds": 0.294
+  },
+  {
+   "file": "syn_014.jpg",
+   "tags": [
+    "printed",
+    "bg_wood",
+    "rot0"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.871,
+   "iou": 0.9927,
+   "corner_err": 0.0022,
+   "success": true,
+   "seconds": 0.163
+  },
+  {
+   "file": "syn_015.jpg",
+   "tags": [
+    "diagram",
+    "bg_dark",
+    "rot0",
+    "uneven_light"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.917,
+   "iou": 0.9914,
+   "corner_err": 0.0026,
+   "success": true,
+   "seconds": 0.168
+  },
+  {
+   "file": "syn_016.jpg",
+   "tags": [
+    "diagram",
+    "bg_fabric",
+    "rot0",
+    "occlusion",
+    "shadow",
+    "uneven_light",
+    "noise",
+    "blur"
+   ],
+   "method": "edges_gradient",
+   "found": true,
+   "confidence": 0.922,
+   "iou": 0.9946,
+   "corner_err": 0.0012,
+   "success": true,
+   "seconds": 0.207
+  },
+  {
+   "file": "syn_017.jpg",
+   "tags": [
+    "printed",
+    "bg_wood",
+    "rot0",
+    "shadow",
+    "noise"
+   ],
+   "method": "edges_median",
+   "found": true,
+   "confidence": 0.93,
+   "iou": 0.988,
+   "corner_err": 0.0016,
+   "success": true,
+   "seconds": 0.293
+  },
+  {
+   "file": "syn_018.jpg",
+   "tags": [
+    "handwritten",
+    "bg_light",
+    "rot0"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.956,
+   "iou": 0.9974,
+   "corner_err": 0.0012,
+   "success": true,
+   "seconds": 0.181
+  },
+  {
+   "file": "syn_019.jpg",
+   "tags": [
+    "printed",
+    "bg_dark",
+    "rot180",
+    "shadow",
+    "glare",
+    "noise",
+    "blur"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.912,
+   "iou": 0.9968,
+   "corner_err": 0.0013,
+   "success": true,
+   "seconds": 0.211
+  },
+  {
+   "file": "syn_020.jpg",
+   "tags": [
+    "form",
+    "bg_light",
+    "rot0",
+    "uneven_light",
+    "blur"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.928,
+   "iou": 0.9884,
+   "corner_err": 0.0027,
+   "success": true,
+   "seconds": 0.203
+  },
+  {
+   "file": "syn_021.jpg",
+   "tags": [
+    "form",
+    "bg_light",
+    "rot0",
+    "shadow",
+    "uneven_light"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.692,
+   "iou": 0.9876,
+   "corner_err": 0.0016,
+   "success": true,
+   "seconds": 0.244
+  },
+  {
+   "file": "syn_022.jpg",
+   "tags": [
+    "diagram",
+    "bg_wood",
+    "rot180",
+    "shadow",
+    "glare",
+    "noise",
+    "blur"
+   ],
+   "method": "edges_median",
+   "found": true,
+   "confidence": 0.906,
+   "iou": 0.9965,
+   "corner_err": 0.0015,
+   "success": true,
+   "seconds": 0.251
+  },
+  {
+   "file": "syn_023.jpg",
+   "tags": [
+    "diagram",
+    "bg_light",
+    "rot0",
+    "shadow"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.861,
+   "iou": 0.9906,
+   "corner_err": 0.0024,
+   "success": true,
+   "seconds": 0.17
+  },
+  {
+   "file": "syn_024.jpg",
+   "tags": [
+    "printed",
+    "bg_light",
+    "rot0",
+    "occlusion",
+    "uneven_light"
+   ],
+   "method": "edges_gradient",
+   "found": true,
+   "confidence": 0.943,
+   "iou": 0.9949,
+   "corner_err": 0.0019,
+   "success": true,
+   "seconds": 0.188
+  },
+  {
+   "file": "syn_025.jpg",
+   "tags": [
+    "printed",
+    "bg_fabric",
+    "rot180",
+    "occlusion",
+    "uneven_light"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.966,
+   "iou": 0.9921,
+   "corner_err": 0.0026,
+   "success": true,
+   "seconds": 0.157
+  },
+  {
+   "file": "syn_026.jpg",
+   "tags": [
+    "diagram",
+    "bg_fabric",
+    "rot90",
+    "uneven_light",
+    "noise"
+   ],
+   "method": "edges_median",
+   "found": true,
+   "confidence": 0.867,
+   "iou": 0.9927,
+   "corner_err": 0.002,
+   "success": true,
+   "seconds": 0.198
+  },
+  {
+   "file": "syn_027.jpg",
+   "tags": [
+    "form",
+    "bg_dark",
+    "rot270",
+    "occlusion",
+    "shadow",
+    "uneven_light",
+    "noise"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.926,
+   "iou": 0.9946,
+   "corner_err": 0.0019,
+   "success": true,
+   "seconds": 0.301
+  },
+  {
+   "file": "syn_028.jpg",
+   "tags": [
+    "printed",
+    "bg_fabric",
+    "rot0",
+    "occlusion",
+    "uneven_light"
+   ],
+   "method": "edges_median",
+   "found": true,
+   "confidence": 0.879,
+   "iou": 1.0,
+   "corner_err": 0.0014,
+   "success": true,
+   "seconds": 0.161
+  },
+  {
+   "file": "syn_029.jpg",
+   "tags": [
+    "handwritten",
+    "bg_light",
+    "rot0",
+    "occlusion",
+    "uneven_light",
+    "noise",
+    "blur"
+   ],
+   "method": "edges_gradient",
+   "found": true,
+   "confidence": 0.957,
+   "iou": 0.9955,
+   "corner_err": 0.0014,
+   "success": true,
+   "seconds": 0.205
+  },
+  {
+   "file": "syn_030.jpg",
+   "tags": [
+    "diagram",
+    "bg_fabric",
+    "rot0",
+    "shadow"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.865,
+   "iou": 0.9901,
+   "corner_err": 0.0026,
+   "success": true,
+   "seconds": 0.149
+  },
+  {
+   "file": "syn_031.jpg",
+   "tags": [
+    "printed",
+    "bg_wood",
+    "rot0"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.89,
+   "iou": 0.991,
+   "corner_err": 0.0029,
+   "success": true,
+   "seconds": 0.198
+  },
+  {
+   "file": "syn_032.jpg",
+   "tags": [
+    "diagram",
+    "bg_fabric",
+    "rot0",
+    "occlusion",
+    "shadow",
+    "uneven_light"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.844,
+   "iou": 0.9972,
+   "corner_err": 0.0014,
+   "success": true,
+   "seconds": 0.311
+  },
+  {
+   "file": "syn_033.jpg",
+   "tags": [
+    "diagram",
+    "bg_light",
+    "rot0",
+    "uneven_light"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.945,
+   "iou": 0.9969,
+   "corner_err": 0.0014,
+   "success": true,
+   "seconds": 0.172
+  },
+  {
+   "file": "syn_034.jpg",
+   "tags": [
+    "diagram",
+    "bg_light",
+    "rot270",
+    "shadow",
+    "uneven_light",
+    "blur"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.628,
+   "iou": 0.9903,
+   "corner_err": 0.0037,
+   "success": true,
+   "seconds": 0.193
+  },
+  {
+   "file": "syn_035.jpg",
+   "tags": [
+    "form",
+    "bg_dark",
+    "rot90",
+    "occlusion",
+    "shadow",
+    "noise",
+    "blur"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.95,
+   "iou": 0.9919,
+   "corner_err": 0.002,
+   "success": true,
+   "seconds": 0.183
+  },
+  {
+   "file": "syn_036.jpg",
+   "tags": [
+    "printed",
+    "bg_wood",
+    "rot90",
+    "blur"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.994,
+   "iou": 0.9915,
+   "corner_err": 0.0027,
+   "success": true,
+   "seconds": 0.312
+  },
+  {
+   "file": "syn_037.jpg",
+   "tags": [
+    "printed",
+    "bg_fabric",
+    "rot0",
+    "occlusion",
+    "shadow",
+    "uneven_light",
+    "noise"
+   ],
+   "method": "edges_median",
+   "found": true,
+   "confidence": 0.862,
+   "iou": 0.9969,
+   "corner_err": 0.0009,
+   "success": true,
+   "seconds": 0.153
+  },
+  {
+   "file": "syn_038.jpg",
+   "tags": [
+    "printed",
+    "bg_dark",
+    "rot180",
+    "shadow",
+    "uneven_light",
+    "noise"
+   ],
+   "method": "edges_median",
+   "found": true,
+   "confidence": 0.912,
+   "iou": 0.9949,
+   "corner_err": 0.0015,
+   "success": true,
+   "seconds": 0.173
+  },
+  {
+   "file": "syn_039.jpg",
+   "tags": [
+    "form",
+    "bg_dark",
+    "rot0",
+    "shadow",
+    "uneven_light",
+    "blur"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.888,
+   "iou": 1.0,
+   "corner_err": 0.0012,
+   "success": true,
+   "seconds": 0.171
+  },
+  {
+   "file": "syn_040.jpg",
+   "tags": [
+    "diagram",
+    "bg_wood",
+    "rot0",
+    "shadow",
+    "noise"
+   ],
+   "method": "lines",
+   "found": true,
+   "confidence": 0.888,
+   "iou": 0.9918,
+   "corner_err": 0.0035,
+   "success": true,
+   "seconds": 0.308
+  }
+ ]
+}

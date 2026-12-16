@@ -1,0 +1,4 @@
+input,status,output,detect_method,detect_confidence,paper,rotation_deg,skew_deg,orientation_method,warnings,error,seconds
+syn_003.jpg,ok,output/batch_search/syn_003_gray.jpg,lines,0.873,A4,0,-0.0,own,,,0.43
+syn_005.jpg,ok,output/batch_search/syn_005_gray.jpg,edges_gradient,0.86,Letter,0,-0.1,own,,,0.44
+syn_007.jpg,ok,output/batch_search/syn_007_gray.jpg,edges_gradient,0.606,Letter,0,-0.4,own,,,0.65

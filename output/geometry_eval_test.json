@@ -1,0 +1,15 @@
+{
+ "orientation": {
+  "own": 0.975,
+  "tesseract": 0.8166666666666667,
+  "combined": 0.975
+ },
+ "skew": {
+  "projection_profile": 0.027103249275132933,
+  "min_area_rect": 4.07161423385635
+ },
+ "aspect": {
+  "side_lengths": 0.06684446688155324,
+  "with_paper_snap": 0.06274025912764522
+ }
+}

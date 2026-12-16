@@ -1,0 +1,8 @@
+input,status,output,detect_method,detect_confidence,paper,rotation_deg,skew_deg,orientation_method,warnings,error,seconds
+blank_white.png,failed,,,,,,,,,"blank_white.png: image is blank or uniform, no document visible",0.05
+empty.png,failed,,,,,,,,,empty.png: not a readable image (UnidentifiedImageError),0.07
+good_page.jpg,ok,output/batch_bad/good_page_color.jpg,lines,0.846,,0,-0.0,own,,,0.42
+half_file.jpg,failed,,,,,,,,,half_file.jpg: not a readable image (OSError),0.02
+notes_renamed.jpg,failed,,,,,,,,,notes_renamed.jpg: not a readable image (UnidentifiedImageError),0.07
+report.docx,failed,,,,,,,,,report.docx: unsupported format '.docx',0.0
+tiny.png,failed,,,,,,,,,"tiny.png: too small (60x80), need at least 200px per side",0.02

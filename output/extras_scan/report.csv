@@ -1,0 +1,50 @@
+input,part,status,output,detect_method,detect_confidence,paper,rotation_deg,skew_deg,orientation_method,sharpness,glare_pct,blank,duplicate_of,warnings,error,seconds
+labels.json,,failed,,,,,,,,,,,,,labels.json: unsupported format '.json',0.0
+syn_001.jpg,1/2,warning,output/extras_scan/syn_001_p1_gray.jpg,paper,0.917,,0,-0.0,own,0.257,0.0,False,,two-page spread split at the book's fold,,1.11
+syn_001.jpg,2/2,warning,output/extras_scan/syn_001_p2_gray.jpg,paper,0.917,,0,-0.0,own,0.257,0.0,False,,two-page spread split at the book's fold,,1.11
+syn_002.jpg,1/1,ok,output/extras_scan/syn_002_gray.jpg,lines,0.812,Letter,0,-0.3,own,0.197,0.0,False,,,,0.96
+syn_003.jpg,1/1,warning,output/extras_scan/syn_003_gray.jpg,lines,0.966,,0,0.1,own,0.185,0.57,False,,glare covers 0.6% of the page,,1.08
+syn_004.jpg,1/2,warning,output/extras_scan/syn_004_p1_gray.jpg,edges_median,0.974,,0,-0.0,own,0.188,0.0,False,,two-page spread split at the book's fold,,1.25
+syn_004.jpg,2/2,warning,output/extras_scan/syn_004_p2_gray.jpg,edges_median,0.974,,0,-0.0,own,0.188,0.0,False,,two-page spread split at the book's fold,,1.25
+syn_005.jpg,1/1,ok,output/extras_scan/syn_005_gray.jpg,lines,0.5,Letter,0,-16.0,own,0.233,0.0,False,,,,1.86
+syn_006.jpg,1/2,warning,output/extras_scan/syn_006_p1_gray.jpg,paper,0.964,,0,-0.0,own,0.212,0.0,False,,two-page spread split at the book's fold,,1.23
+syn_006.jpg,2/2,warning,output/extras_scan/syn_006_p2_gray.jpg,paper,0.964,,0,-0.0,own,0.212,0.0,False,,two-page spread split at the book's fold,,1.23
+syn_007.jpg,1/1,warning,output/extras_scan/syn_007_gray.jpg,edges_median,0.926,,180,0.1,own,0.06,0.0,False,,"photo looks blurry (sharpness 0.06), consider retaking",,0.87
+syn_008.jpg,1/2,warning,output/extras_scan/syn_008_p1_gray.jpg,edges_median,0.886,,270,-0.0,own,0.255,0.0,False,,two-page spread split at the book's fold,,1.09
+syn_008.jpg,2/2,warning,output/extras_scan/syn_008_p2_gray.jpg,edges_median,0.886,,270,-0.0,own,0.255,0.0,False,,two-page spread split at the book's fold,,1.09
+syn_009.jpg,1/1,ok,output/extras_scan/syn_009_gray.jpg,edges_gradient,0.98,,90,-0.0,own,0.165,0.0,False,syn_003_gray.jpg,,,1.43
+syn_010.jpg,1/1,warning,output/extras_scan/syn_010_gray.jpg,lines,0.901,Letter,0,0.1,own,0.078,0.0,False,,"photo looks blurry (sharpness 0.08), consider retaking",,0.7
+syn_011.jpg,1/1,warning,output/extras_scan/syn_011_gray.jpg,lines,0.902,A4,0,0.0,blank,0.313,0.0,True,,page looks blank,,0.56
+syn_012.jpg,1/1,ok,output/extras_scan/syn_012_gray.jpg,edges_median,0.886,Letter,180,0.1,own,0.23,0.0,False,,,,0.98
+syn_013.jpg,1/2,warning,output/extras_scan/syn_013_p1_gray.jpg,lines,0.964,,0,-0.2,own,0.236,0.0,False,,two-page spread split at the book's fold,,1.46
+syn_013.jpg,2/2,warning,output/extras_scan/syn_013_p2_gray.jpg,lines,0.964,,0,-0.2,own,0.236,0.0,False,,two-page spread split at the book's fold,,1.46
+syn_014.jpg,1/1,warning,output/extras_scan/syn_014_gray.jpg,edges_gradient,0.89,Letter,0,-0.1,own,0.064,0.0,False,,"photo looks blurry (sharpness 0.06), consider retaking",,1.11
+syn_015.jpg,1/2,warning,output/extras_scan/syn_015_p1_gray.jpg,edges_median,0.947,,0,-0.0,own,0.199,0.0,False,,two-page spread split at the book's fold,,1.38
+syn_015.jpg,2/2,warning,output/extras_scan/syn_015_p2_gray.jpg,edges_median,0.947,,0,-0.0,own,0.199,0.0,False,,two-page spread split at the book's fold,,1.38
+syn_016.jpg,1/1,warning,output/extras_scan/syn_016_gray.jpg,lines,0.912,A4,0,-0.2,own,0.111,0.0,False,syn_012_gray.jpg,"photo looks blurry (sharpness 0.11), consider retaking",,1.64
+syn_017.jpg,1/1,warning,output/extras_scan/syn_017_gray.jpg,paper,0.909,Letter,0,0.0,blank,0.394,0.0,True,,page looks blank,,0.84
+syn_018.jpg,1/1,warning,output/extras_scan/syn_018_gray.jpg,edges_gradient,0.818,A4,0,0.0,blank,0.362,0.0,True,,page looks blank,,0.64
+syn_019.jpg,1/1,ok,output/extras_scan/syn_019_gray.jpg,lines,0.885,A4,0,-0.1,own,0.208,0.0,False,,,,1.06
+syn_020.jpg,1/1,ok,output/extras_scan/syn_020_gray.jpg,lines,0.935,Letter,270,0.1,own,0.208,0.0,False,,,,1.15
+syn_021.jpg,1/1,warning,output/extras_scan/syn_021_gray.jpg,lines,0.94,Letter,0,0.0,blank,0.231,0.0,True,,page looks blank,,1.03
+syn_022.jpg,1/1,ok,output/extras_scan/syn_022_gray.jpg,lines,0.507,,270,16.0,own,0.255,0.0,False,,,,2.18
+syn_023.jpg,1/1,ok,output/extras_scan/syn_023_gray.jpg,paper,0.96,,0,-0.1,own,0.143,0.0,False,,,,1.11
+syn_024.jpg,1/1,ok,output/extras_scan/syn_024_gray.jpg,edges_gradient,0.945,Letter,90,-0.0,own,0.152,0.0,False,syn_014_gray.jpg,,,1.21
+syn_025.jpg,1/1,ok,output/extras_scan/syn_025_gray.jpg,edges_gradient,0.837,A4,270,0.1,own,0.22,0.0,False,,,,0.73
+syn_026.jpg,1/1,ok,output/extras_scan/syn_026_gray.jpg,lines,0.821,,0,0.1,own,0.141,0.0,False,,,,1.03
+syn_027.jpg,1/1,warning,output/extras_scan/syn_027_gray.jpg,edges_median,0.822,,0,0.0,blank,0.339,0.0,True,,page looks blank,,1.04
+syn_028.jpg,1/1,ok,output/extras_scan/syn_028_gray.jpg,edges_median,0.971,Letter,270,-0.1,own,0.182,0.0,False,syn_014_gray.jpg,,,0.81
+syn_029.jpg,1/1,ok,output/extras_scan/syn_029_gray.jpg,lines,0.958,,90,-0.3,own,0.21,0.0,False,,,,1.26
+syn_030.jpg,1/1,ok,output/extras_scan/syn_030_gray.jpg,paper,0.881,,270,0.2,own,0.218,0.0,False,,,,1.16
+syn_031.jpg,1/1,warning,output/extras_scan/syn_031_gray.jpg,lines,0.893,A4,0,0.5,own,0.237,1.37,False,,glare covers 1.4% of the page,,1.45
+syn_032.jpg,1/1,ok,output/extras_scan/syn_032_gray.jpg,lines,0.916,,0,-0.2,own,0.198,0.0,False,,,,0.76
+syn_033.jpg,1/2,warning,output/extras_scan/syn_033_p1_gray.jpg,lines,0.866,,0,-0.0,own,0.103,2.55,False,,"photo looks blurry (sharpness 0.10), consider retaking; glare covers 2.5% of the page; two-page spread split at the book's fold",,0.9
+syn_033.jpg,2/2,warning,output/extras_scan/syn_033_p2_gray.jpg,lines,0.866,,0,-0.0,own,0.103,2.55,False,,"photo looks blurry (sharpness 0.10), consider retaking; glare covers 2.5% of the page; two-page spread split at the book's fold",,0.9
+syn_034.jpg,1/1,warning,output/extras_scan/syn_034_gray.jpg,lines,0.907,A4,0,-0.1,own,0.062,0.0,False,syn_020_gray.jpg,"photo looks blurry (sharpness 0.06), consider retaking",,1.16
+syn_035.jpg,1/1,ok,output/extras_scan/syn_035_gray.jpg,paper,0.883,A4,0,-0.0,own,0.218,0.0,False,,,,1.06
+syn_036.jpg,1/2,warning,output/extras_scan/syn_036_p1_gray.jpg,lines,0.868,,90,-0.2,own,0.29,0.0,False,,two-page spread split at the book's fold,,1.05
+syn_036.jpg,2/2,warning,output/extras_scan/syn_036_p2_gray.jpg,lines,0.868,,90,-0.2,own,0.29,0.0,False,,two-page spread split at the book's fold,,1.05
+syn_037.jpg,1/1,ok,output/extras_scan/syn_037_gray.jpg,lines,0.884,,180,0.3,own,0.226,0.0,False,syn_020_gray.jpg,,,1.09
+syn_038.jpg,1/1,ok,output/extras_scan/syn_038_gray.jpg,lines,0.899,Letter,0,-0.1,own,0.239,0.0,False,,,,0.76
+syn_039.jpg,1/1,warning,output/extras_scan/syn_039_gray.jpg,lines,0.921,A4,270,-0.2,own,0.102,0.63,False,,"photo looks blurry (sharpness 0.10), consider retaking; glare covers 0.6% of the page",,0.96
+syn_040.jpg,1/1,ok,output/extras_scan/syn_040_gray.jpg,lines,0.866,A4,90,-0.1,own,0.219,0.0,False,,,,0.68

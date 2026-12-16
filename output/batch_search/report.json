@@ -1,0 +1,41 @@
+[
+ {
+  "input": "syn_003.jpg",
+  "status": "ok",
+  "output": "output/batch_search/syn_003_gray.jpg",
+  "detect_method": "lines",
+  "detect_confidence": 0.873,
+  "paper": "A4",
+  "rotation_deg": 0,
+  "skew_deg": -0.0,
+  "orientation_method": "own",
+  "warnings": "",
+  "seconds": 0.43
+ },
+ {
+  "input": "syn_005.jpg",
+  "status": "ok",
+  "output": "output/batch_search/syn_005_gray.jpg",
+  "detect_method": "edges_gradient",
+  "detect_confidence": 0.86,
+  "paper": "Letter",
+  "rotation_deg": 0,
+  "skew_deg": -0.1,
+  "orientation_method": "own",
+  "warnings": "",
+  "seconds": 0.44
+ },
+ {
+  "input": "syn_007.jpg",
+  "status": "ok",
+  "output": "output/batch_search/syn_007_gray.jpg",
+  "detect_method": "edges_gradient",
+  "detect_confidence": 0.606,
+  "paper": "Letter",
+  "rotation_deg": 0,
+  "skew_deg": -0.4,
+  "orientation_method": "own",
+  "warnings": "",
+  "seconds": 0.65
+ }
+]
