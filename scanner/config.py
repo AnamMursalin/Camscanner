@@ -24,7 +24,9 @@ HOUGH_MIN_LENGTH = 0.12         # min segment length, as a fraction of the image
 HOUGH_MAX_GAP = 25              # px gap allowed inside one segment (occlusions, shadows)
 LINE_MERGE_DEG = 4              # segments closer than this angle and distance are one line
 LINE_MERGE_PX = 15
-MAX_LINES = 10                  # longest merged lines kept for quad building
+MAX_LINES = 10                  # longest merged lines kept for quad building...
+EVIDENCE_LINES = 6              # ...plus the other lines that look most like a page edge (patterned backgrounds)
+SAME_LINE_DEG = 2               # an evidence line within 2 degrees and EDGE_SUPPORT_BAND px of a kept line is a duplicate
 PARALLEL_DEG = 30               # opposite page sides may converge this much under perspective
 EDGE_SUPPORT_BAND = 4          # px tolerance when checking a quad side lies on real edges
 WEIGHT_EDGE = 0.50              # confidence = weighted sum of these three cues
@@ -33,6 +35,11 @@ WEIGHT_ANGLE = 0.30
 MIN_CONFIDENCE = 0.45           # below this the page is "not found" and the full image is used
 FRAME_MARGIN = 0.015            # a side within 1.5% of the photo's edge lies "on the frame": the page runs out of the photo
 MAX_FRAME_SIDES = 2             # 3-4 sides on the frame = the whole photo, which is just the "not found" fallback
+FRAME_REACH = 30                # px (at detection size): a side on the frame needs its neighbouring sides to be real edges over this last stretch
+FRAME_MIN_EVIDENCE = 0.2        # a side on the frame scoring below this (no paper inside, or neighbours not reaching the frame) rejects the quad
+FRAME_BACKGROUND = 0.5          # ...and so does one whose neighbouring sides both show the same paper again (on >50% of them),
+                                # or, with two sides on the frame, either remaining side does...
+BEYOND_OFFSET = 24              # ...this far (px at detection size) beyond them: farther than a printed band is tall
 SEPARATION_OFFSET = 8           # px (at detection size): colours are compared this far inside and outside each side
 SEPARATION_DELTA = 10           # Lab colour difference that counts as "paper on one side, background on the other"
 SEPARATION_SAMPLES = 40         # sample points per side
@@ -41,7 +48,11 @@ EDGE_SHARPNESS = 0.4            # ...must already show 40% of the change: paper 
 SPREAD_AREA_RATIO = (1.75, 2.35) # open book: a candidate ~2x (two equal pages) the best page's area that contains it...
 SPREAD_MIN_SCORE = 0.55         # ...scores at least this...
 SPREAD_CONTAINS = 0.95          # ...covers 95% of the best page...
+SPREAD_MIN_SIDE = 0.1           # ...has some evidence on each of its four sides (no invented side)...
 SPREAD_PAPER = 0.80             # ...and is paper in the extra part (the facing page) replaces the single page
+WHOLE_PAGE_GROWTH = 1.15        # a candidate >= 15% bigger that contains the best, runs along two of its opposite sides
+                                # and is the same paper in the extra part = the whole page (the best was cut off by a printed line)
+SAME_PAPER_TINT = 10            # (a*, b*) colour difference up to which the extra part of a whole page / book is the same paper
 
 # Step 3: geometric correction
 PAPER_RATIOS = {"A4": 297 / 210, "Letter": 11 / 8.5}   # long side / short side

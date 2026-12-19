@@ -38,5 +38,14 @@ python3 eval/eval_extras.py data/extras_test data/synthetic_test
 python3 eval/eval_glare.py data/synthetic_test data/extras_test
 ```
 
+Harder detection sets: patterned backgrounds (blankets, carpets) and pages running off the photo. `hard_tune` was used for tuning; `hard_test` is held out.
+```bash
+python3 tools/make_synthetic.py --out data/hard_tune --count 40 --seed 4040 --texture-fraction 0.6 --off-frame-fraction 0.5 --spread-fraction 0.25
+python3 tools/make_synthetic.py --out data/hard_test --count 40 --seed 5050 --texture-fraction 0.6 --off-frame-fraction 0.5 --spread-fraction 0.25
+python3 eval/eval_detection.py data/hard_test
+python3 eval/eval_detection.py data/real
+```
+`data/real/labels.json` holds hand-marked corners for 8 of the real phone photos in `data/my_photos`.
+
 ## Project layout
 See `docs/VIVA_GUIDE.md` for the full map of files, functions and the DIP concept behind every stage.

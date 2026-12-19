@@ -1,0 +1,213 @@
+[
+ {
+  "file": "../my_photos/2page.jpeg",
+  "corners": [
+   [
+    163.2,
+    489.6
+   ],
+   [
+    2017.3,
+    630.1
+   ],
+   [
+    2017.3,
+    3332.0
+   ],
+   [
+    145.1,
+    3404.5
+   ]
+  ],
+  "tags": [
+   "real",
+   "book_spread",
+   "textured_bg"
+  ]
+ },
+ {
+  "file": "../my_photos/bill.jpeg",
+  "corners": [
+   [
+    0.0,
+    15.4
+   ],
+   [
+    325.2,
+    1.3
+   ],
+   [
+    345.8,
+    1155.7
+   ],
+   [
+    19.3,
+    1155.7
+   ]
+  ],
+  "tags": [
+   "real",
+   "receipt",
+   "off_frame"
+  ]
+ },
+ {
+  "file": "../my_photos/double single.jpeg",
+  "corners": [
+   [
+    79.6,
+    315.7
+   ],
+   [
+    718.2,
+    254.6
+   ],
+   [
+    718.2,
+    820.6
+   ],
+   [
+    102.4,
+    836.3
+   ]
+  ],
+  "tags": [
+   "real",
+   "book_spread",
+   "textured_bg",
+   "off_frame"
+  ]
+ },
+ {
+  "file": "../my_photos/iPhone13_0520.JPG.jpeg",
+  "corners": [
+   [
+    681.0,
+    1249.9
+   ],
+   [
+    2589.4,
+    1460.5
+   ],
+   [
+    2755.2,
+    2979.2
+   ],
+   [
+    179.2,
+    2674.6
+   ]
+  ],
+  "tags": [
+   "real",
+   "book_spread",
+   "light_bg"
+  ]
+ },
+ {
+  "file": "../my_photos/images.jpeg",
+  "corners": [
+   [
+    80.0,
+    49.0
+   ],
+   [
+    423.0,
+    49.0
+   ],
+   [
+    423.0,
+    308.0
+   ],
+   [
+    80.0,
+    303.0
+   ]
+  ],
+  "tags": [
+   "real",
+   "book_spread",
+   "light_bg"
+  ]
+ },
+ {
+  "file": "../my_photos/report.png",
+  "corners": [
+   [
+    0.0,
+    253.4
+   ],
+   [
+    814.6,
+    276.7
+   ],
+   [
+    814.6,
+    1574.7
+   ],
+   [
+    0.0,
+    1563.0
+   ]
+  ],
+  "tags": [
+   "real",
+   "printed",
+   "off_frame"
+  ]
+ },
+ {
+  "file": "../my_photos/single.jpeg",
+  "corners": [
+   [
+    766.1,
+    117.9
+   ],
+   [
+    3803.5,
+    117.9
+   ],
+   [
+    4025.6,
+    2289.3
+   ],
+   [
+    693.6,
+    2289.3
+   ]
+  ],
+  "tags": [
+   "real",
+   "book_page",
+   "textured_bg",
+   "off_frame"
+  ]
+ },
+ {
+  "file": "../my_photos/single tiltes.jpeg",
+  "corners": [
+   [
+    852.3,
+    13.6
+   ],
+   [
+    3635.7,
+    0.0
+   ],
+   [
+    3812.5,
+    2121.6
+   ],
+   [
+    661.9,
+    2176.0
+   ]
+  ],
+  "tags": [
+   "real",
+   "book_page",
+   "textured_bg",
+   "off_frame"
+  ]
+ }
+]
