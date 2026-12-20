@@ -99,10 +99,13 @@ photo ─► resize to 900 px ─► Gaussian blur
            │
            ├─ Method A: EDGES  ─ Canny (3 threshold strategies) ─► morphological closing ─► contours ─► 4-point polygon
            ├─ Method B: PAPER  ─ HSV "paperness" ─► Otsu threshold ─► opening + closing ─► largest region ─► 4-point polygon
-           └─ Method C: LINES  ─ outlines of A+B ─► Hough transform ─► merge lines ─► pair parallel sides ─► intersect
+           └─ Method C: LINES  ─ outlines of A+B ─► Hough transform ─► longest lines + most edge-like lines
+                                  + the photo's 4 borders ─► pair parallel sides ─► intersect
                                                                              │
                      every candidate ─► score = 0.5·side evidence + 0.2·area + 0.3·right-angles ─► best one
                      (side evidence = edge on the side × paper on one side / background on the other, sharp step)
+                                                                             │
+                     best one ─► whole page? (cut by a printed line) ─► open book? (facing page) ─► corners
 ```
 
 ### Where in the code (`scanner/detect.py`)
@@ -116,12 +119,15 @@ photo ─► resize to 900 px ─► Gaussian blur
 | Morphological closing of edges | `close_edges` |
 | Paper segmentation (HSV + Otsu + opening/closing) | `paper_mask` |
 | Contour → 4 corners (convex hull + Douglas–Peucker) | `contour_to_quad` |
-| Hough lines + merging of duplicates | `merged_lines` |
+| Hough lines + merging of duplicates | `line_segments`, `merged_lines` |
+| Lines used for quads: longest + most edge-like | `shortlist`, `segment_evidence` |
+| The photo's borders as extra lines | `frame_lines` |
 | Line through 2 points / intersection of 2 lines | `homogeneous_line`, `intersect` |
 | Build quads from line pairs | `quads_from_lines` |
 | Confidence score | `score_quad`, `edge_support`, `side_evidence`, `side_support` |
 | Paper inside vs background outside, sharp step | `side_separation`, `side_samples` |
-| Page running off the photo | `on_frame`, `frame_side_paper` |
+| Page running off the photo | `on_frame`, `frame_side_paper`, `reaches_frame`, `background_beyond` |
+| Page cut by a printed line / open book | `whole_page`, `facing_page`, `same_paper` |
 | Sort corners TL, TR, BR, BL | `geometry.order_corners` |
 
 ### Concepts and maths
@@ -175,16 +181,33 @@ $\text{score} = 0.5\cdot\text{edge support} + 0.2\cdot\text{area score} + 0.3\cd
 On real photos the detector cropped *inside* the page: a receipt's table box won, and on a page filling the photo's width two text lines plus the photo's own left/right border won. Edges alone can't tell these apart, because a table border is a strong, straight edge too. Three rules fix it (`side_evidence`):
 - **Paper on one side, background on the other** (`side_separation`). For 40 points along each side we compare the colour (Lab, after a median blur that removes text) 8 px inside and 8 px outside. A page edge changes colour; a line *drawn on* the page has paper on both sides. Side evidence = edge support × fraction of points that change by ΔE ≥ 10.
 - **A sharp step, not a ramp.** A shadow edge or a book's fold also changes brightness, but slowly (penumbra). So the change measured only 2 px from the side must already be ≥ 40% of the change at 8 px. A paper edge is a step and passes; soft shadows fail. This removed the "page cut along a shadow" errors.
-- **Sides on the photo's frame** (`on_frame`). When the page runs out of the photo there is nothing outside to compare with. Such a side counts only if there's paper just inside it (`frame_side_paper`), and at most 2 sides may lie on the frame (3–4 = the whole photo, which is the normal fallback). Hough lines lying on the frame are ignored: they're just contours cut off by the photo's edge.
+- **Sides on the photo's frame** (`on_frame`). When the page runs out of the photo there is nothing outside to compare with. Such a side counts only if there's paper just inside it (`frame_side_paper`), and at most 2 sides may lie on the frame (3–4 = the whole photo, which is the normal fallback). Hough lines lying on the frame are ignored: they're just contours cut off by the photo's edge (rule 15 adds the frame itself as lines instead).
 
 Result: real photos 2/4 → **4/4** correct; synthetic 170/180 → **172/180**; main held-out set 97.5% → **100%**.
 
 **14. Open books: the facing-page rule** (`facing_page`)
 - In an open book the fold is a crisp dark line, so **one page** often looks like the perfect rectangle (on your book photo: left page 0.84, whole book only 0.64, because its outer edges are faint on a light table).
-- After choosing the best quad, we look for a candidate that **contains it** (≥ 95%), is **about twice as big** (1.75–2.35×, two equal pages), **scores ≥ 0.55**, and whose **extra half is paper** (≥ 80% in the paper mask), i.e. the facing page rather than desk.
+- After choosing the best quad, we look for a candidate that **contains it** (≥ 95%), is **about twice as big** (1.75–2.35×, two equal pages), **scores ≥ 0.55**, shows **some evidence on all four sides** (≥ 0.1), and whose **extra half is paper of the same tint** (≥ 80% in the paper mask, `same_paper`), i.e. the facing page rather than desk.
+- The tint check was added after a spice box's front was "grown" over the white table below it: the table is paper-coloured but not the same colour as the box.
 - If one exists, the whole book is used (method name ends in `+facing_page`), and Step 7 splits it at the fold.
 - The 1.75–2.35 range matters: with 1.6 it chose a box ending in the middle of the right page (1.63×).
 - Synthetic sets: no change (180 photos, nothing lost). Real book photo: one page → **both pages**.
+
+**15. Patterned backgrounds and pages that run off the photo (added after more real photos failed)**
+Three causes, found on photos of pages lying on a blanket or larger than the photo:
+- **The real edge never reached the quad builder.** Only the 10 longest merged Hough lines are paired into quads (more lines = far more quads: 20 lines took ~5 s per photo). On a blanket, many short texture segments merge into "long" lines. On `2page` the page's top edge ranked 17th and 24th, while the top-ranked line had almost no page-edge evidence (0.01 vs 1.00). Fix (`shortlist`): keep the 10 longest lines **plus the 6 single segments that look most like a page edge**, where `segment_evidence` = edge support × paper/background separation × length; duplicates of kept lines are skipped. Single segments are used because a real side can get merged into a texture line next to it.
+- **A page running off the photo had no fourth side.** Segments on the photo's border are thrown away, so no quad could close such a page. Fix (`frame_lines`): the 4 photo borders are added as lines. One border, or two opposite borders (a page wider than the photo), may be used. Two borders meeting at a photo corner may not: a printed band meeting the page's edge imitates that too easily.
+- **Stricter tests for a side on the frame**, because the border is always a perfect straight line:
+  - the neighbouring sides must be real edges right up to the photo's edge (`reaches_frame`, last 30 px). Otherwise the quad is only using the border to close off a light background;
+  - frame-side evidence below 0.2 rejects the quad;
+  - **desk beyond** (`background_beyond`): at least one neighbouring side must show a different colour 24 px beyond it; with two frame sides, both remaining sides must. A printed band across a receipt, or a form filling the photo, has the same paper again beyond its edge, so it is rejected.
+
+**16. A page cut by a printed line: the whole-page rule** (`whole_page`)
+- A printed band, a ruled line or a table border across the page cuts it into a smaller rectangle with very sharp sides. That can outscore the real page, whose sides may lie on the photo's edge or on a pale desk.
+- After choosing the best quad, we look for a candidate that is **≥ 15% bigger**, **contains it** (≥ 95%), **runs along two of its opposite sides** (the page sides the printed line crosses, `shares_opposite_sides`), scores ≥ 0.55, has evidence ≥ 0.1 on every side, and whose extra part is **paper of the same tint** (≥ 80% paper; median a\*, b\* within 10 of the best's, `same_paper`).
+- Lightness is not compared, because one page of a book can lie in shadow; the colour (a\*, b\*) is, because paper is colourless while a table or a printed box usually is not.
+- If several qualify (a receipt can have several bands), the largest is the page. The method name then ends in `+whole_page`.
+- Example: the receipt `bill.jpeg`, where the best quad was a printed band across the middle of the receipt; the rule grows it to the whole receipt.
 
 **12. Corner ordering** (`order_corners`): sort the 4 points by angle around their centre (clockwise in image coordinates), then start at the point with the smallest x + y, which is top-left.
 
@@ -194,18 +217,27 @@ Success = IoU ≥ 0.90 with the true page. Corner error = mean corner distance a
 | Set | Method | Success | Mean IoU | Median corner error |
 |---|---|---|---|---|
 | Tuning set (60 images) | Baseline: Canny 75/200 + largest 4-point contour | 31.7% | 0.450 | 42.2% |
-| Tuning set (60 images) | **Ours** | **93.3%** | **0.978** | **0.17%** |
+| Tuning set (60 images) | **Ours** | **100%** | **0.993** | **0.16%** |
 | **Held-out set (40 new images, never tuned on)** | Baseline | 32.5% | 0.474 | 36.2% |
 | **Held-out set** | **Ours** | **100%** | **0.994** | **0.17%** |
-| Held-out extras set (40, blanks/books/duplicates) | Ours | 90.0% | 0.956 | 0.18% |
-| **Real phone photos (4: 3 pages + 1 receipt)** | Ours, before rule 13 | 2/4 | | |
-| **Real phone photos** | **Ours** | **4/4** | | |
+| Held-out extras set (40, blanks/books/duplicates) | Ours | 95.0% | 0.964 | 0.19% |
+| Hard tuning set (40: patterned backgrounds, pages off the photo) | Ours, before rules 15–16 | 50.0% | 0.804 | 10.1% |
+| Hard tuning set | **Ours** | **87.5%** | **0.947** | 5.2% |
+| **Hard held-out set (40, never tuned on)** | Ours, before rules 15–16 | 52.5% | 0.786 | 9.3% |
+| **Hard held-out set** | **Ours** | **92.5%** | **0.970** | 2.8% |
+| **Real phone photos with marked corners (8)** | Baseline | 1/8 | 0.353 | 34.7% |
+| **Real phone photos** | Ours, before rules 15–16 | 6/8 | 0.859 | 1.6% |
+| **Real phone photos** | **Ours** | **7/8** | **0.951** | 2.0% |
 
-How each idea helped (tuning set): baseline 31.7% → +multi-method/scoring 70.0% → +gradient-Otsu Canny 86.7% → +Hough lines 91.7% → +per-side support 93.3% → +paper/background separation, sharp-step test, frame sides 96.7%.
+Corner error is large on the hard sets because many of their pages run off the photo: the true corners lie outside it, where no detector can put them. IoU is measured inside the photo, so it is the fair number there.
+
+How each idea helped (tuning set): baseline 31.7% → +multi-method/scoring 70.0% → +gradient-Otsu Canny 86.7% → +Hough lines 91.7% → +per-side support 93.3% → +paper/background separation, sharp-step test, frame sides 96.7% → +edge-like lines, photo borders as sides, whole-page rule 100%.
 
 Old vs new scoring on all 180 synthetic photos: 170 → 172 correct (lost 3, gained 5); held-out 76 → 76; real photos 2 → 4.
 
-**Remaining failures:** white or **blank** pages on a light-grey table with shadows or glare: paper and table have almost the same colour, so neither the edge nor the colour change is strong. Book spreads on light tables sometimes lose one page. The manual corner adjustment in the app (Step 6) is the fallback.
+Rules 15–16 on every labelled set (268 photos): 219 → 257 correct, gaining 39 and losing 1 (`hard_tune/syn_008`, where the page's bottom edge never becomes a line candidate). On 44 more unlabelled phone photos, compared by eye, about 18 got clearly better and one got worse: a ruled notebook page filling the photo is now cut at a ruled line.
+
+**Remaining failures:** white or **blank** pages on a light-grey table with shadows or glare: paper and table have almost the same colour, so neither the edge nor the colour change is strong. Book spreads on light tables sometimes lose one page. A page filling the whole photo has no background to separate from, so a ruled or printed line can still win (the notebook photo above; `iPhone13_0520` reaches IoU 0.88, just under 0.90). The manual corner adjustment in the app (Step 6) is the fallback.
 
 ### If the teacher asks…
 | Request | What to change |
@@ -222,7 +254,10 @@ Old vs new scoring on all 180 synthetic photos: 170 → 172 correct (lost 3, gai
 | "Run the comparison" | `python3 eval/eval_detection.py data/synthetic_test` |
 | "Turn off the paper/background check" | in `side_evidence`, drop the `* side_separation(...)` factor |
 | "Allow soft (shadow) edges again" | `EDGE_SHARPNESS = 0` in `config.py` |
-| "Don't merge open books" | in `detect_page`, replace `facing_page(best, scored, cues) or best` with `best` |
+| "Don't merge open books" | in `detect_page`, replace `facing_page(best, everything, cues) or best` with `best` |
+| "Turn off the whole-page rule" | in `detect_page`, delete the line `best = whole_page(best, everything, cues) or best` |
+| "Use only the longest Hough lines, as before" | `EVIDENCE_LINES = 0` in `config.py` |
+| "Don't use the photo's borders as page sides" | in `candidates_from_lines`, use `quads_from_lines(lines, shape)` |
 | "Why does the receipt work now?" | its table box has paper outside it (`side_separation` ≈ 0), so the paper-mask outline of the whole receipt wins |
 
 ### Likely viva questions
@@ -234,15 +269,19 @@ Old vs new scoring on all 180 synthetic photos: 170 → 172 correct (lost 3, gai
 6. *How does Hough find a line?* Every edge pixel votes in (ρ, θ) space; collinear pixels vote for the same cell, so peaks are lines.
 7. *How do you get the corner from two lines?* Cross product of the two homogeneous lines, then divide by the last coordinate.
 8. *What happens if no page is found?* The confidence is below 0.45, so `found=False`. The full image is used and a warning is reported. No crash.
-9. *Why does your detector run at 900 px?* Speed (~0.1 s per image). Corners are scaled back, so output quality is unaffected.
+9. *Why does your detector run at 900 px?* Speed: about 0.25 s per synthetic photo and 0.6 s per real phone photo (most of it is scoring ~1000–2000 line quads; each measured side is cached, because many quads share it). Corners are scaled back, so output quality is unaffected.
 10. *How did you evaluate?* Synthetic photos with known corners, using IoU and corner error, against the classic baseline, on a **held-out** set to show it isn't overfitted.
 11. *How do you avoid cropping a table or box inside the page?* A page edge has paper inside and background outside; a table border has paper on both sides. We compare colours 8 px each side of every candidate side.
 12. *How do you tell a shadow edge from the page edge?* A shadow's edge is a slow ramp (penumbra), a paper edge is a sharp step: the colour change 2 px from the side must already be ≥ 40% of the change at 8 px.
+13. *Why not simply keep more Hough lines for a blanket background?* The number of quads grows roughly with the 4th power of the number of lines: 20 lines took ~5 s per photo. Instead we add the 6 segments that look most like a page edge.
+14. *How do you handle a page that runs off the photo?* The photo's borders are offered as lines, but such a side must have paper inside it, real edges meeting it, and desk visible beyond the page's other sides; otherwise any printed band plus the border would look like a page.
+15. *How did you check you didn't overfit to your own photos?* A second generated set (`hard_test`, different seed) was evaluated once, at the end: 52.5% → 92.5%.
 
 ### Try it yourself (practice for live code changes)
 1. Set `CLOSE_KSIZE = 1` in `config.py`, which effectively removes closing. Run `python3 eval/eval_detection.py data/synthetic_test`. How much does success drop? Set it back to 7.
 2. Run `python3 scan.py detect data/synthetic_test/syn_012.jpg --debug --out output/try2` and open `output/try2/debug/syn_012/`. Explain each picture out loud, in order.
 3. In `edge_support`, change `0.5 * np.mean(sides) + 0.5 * min(sides)` to `np.mean(sides)` and re-run the evaluation. You'll see why the minimum matters.
+4. Set `EVIDENCE_LINES = 0` and run `python3 eval/eval_detection.py data/hard_tune`. How many pages on patterned backgrounds are lost? Set it back to 6.
 
 ---
 

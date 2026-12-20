@@ -112,6 +112,65 @@ def random_destination(rng, page_shape, bg_w, bg_h, rotate_quarter):
     raise RuntimeError("could not place page")
 
 
+def smooth_field(rng, w, h, cell):
+    # random values on a coarse grid, upsampled with cubic interpolation = smooth blobs about `cell` px wide
+    coarse = rng.random((h // cell + 3, w // cell + 3)).astype(np.float32)
+    return cv2.resize(coarse, (w, h), interpolation=cv2.INTER_CUBIC)
+
+
+def make_textured_background(rng, w, h):
+    # a patterned blanket: big colour patches (one of them near-white, like paper), curved stripes and a
+    # fine pile texture, so long straight-ish edges and paper-coloured regions exist outside the page too
+    palette = rng.uniform(20, 235, (5, 3)).astype(np.float32)
+    palette[0] = rng.uniform(195, 240)
+    # household fabrics are muted: pull every colour most of the way towards its own gray level
+    gray = palette.mean(axis=1, keepdims=True)
+    palette = gray + (palette - gray) * rng.uniform(0.15, 0.6, (5, 1))
+    patches = np.digitize(smooth_field(rng, w, h, int(rng.integers(150, 400))), [0.3, 0.5, 0.7])
+    base = cv2.GaussianBlur(palette[patches], (0, 0), 3)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    warp = 8 * smooth_field(rng, w, h, 300)
+    stripes = np.sin(xx / rng.uniform(25, 60) + 2.5 * np.sin(yy / rng.uniform(80, 200)) + warp)
+    stripe_mask = cv2.GaussianBlur((stripes > rng.uniform(0.75, 0.9)).astype(np.float32), (0, 0), 1.5)[:, :, None]
+    base = base * (1 - stripe_mask) + palette[4] * stripe_mask
+    folds = 1 + 0.25 * (smooth_field(rng, w, h, 250) - 0.5)
+    pile = cv2.GaussianBlur(rng.normal(0, rng.uniform(15, 30), (h, w)).astype(np.float32), (0, 0), 1.0)
+    bg = base * folds[:, :, None] + pile[:, :, None]
+    return np.clip(bg, 0, 255).astype(np.uint8), "textured"
+
+
+def off_frame_destination(rng, page_shape, bg_w, bg_h, rotate_quarter):
+    # a close-up: one page side runs out of the photo, the other three are visible
+    ph, pw = page_shape[:2]
+    # outward direction of each photo edge, and where that edge is measured along it (top: -y = 0)
+    outward = {"top": (np.array([0, -1.0]), 0.0), "bottom": (np.array([0, 1.0]), bg_h - 1.0),
+               "left": (np.array([-1.0, 0]), 0.0), "right": (np.array([1.0, 0]), bg_w - 1.0)}
+    for _ in range(500):
+        coverage = rng.uniform(0.35, 0.7)
+        s = np.sqrt(coverage * bg_w * bg_h / (pw * ph))
+        half = np.array([[-pw, -ph], [pw, -ph], [pw, ph], [-pw, ph]], np.float32) * s / 2
+        theta = np.radians(rng.uniform(-15, 15) + 90 * rotate_quarter)
+        rot = np.array([[np.cos(theta), -np.sin(theta)], [np.sin(theta), np.cos(theta)]], np.float32)
+        quad = half @ rot.T + rng.uniform(-0.05, 0.05, (4, 2)).astype(np.float32) * np.array([pw * s, ph * s])
+        quad += np.array([rng.uniform(0.35, 0.65) * bg_w, rng.uniform(0.35, 0.65) * bg_h], np.float32)
+        direction, edge = outward[str(rng.choice(list(outward)))]
+        reach = quad @ direction
+        out = np.argsort(-reach)[:2]
+        if abs(out[0] - out[1]) not in (1, 3):
+            continue
+        # push the page out until both corners of its outer side are past the photo's edge
+        overshoot = rng.uniform(0.03, 0.2) * (reach.max() - reach.min())
+        quad = quad + direction * (edge + overshoot - reach[out[1]])
+        inside = np.delete(quad, out, axis=0)
+        across = 0 if direction[0] == 0 else 1          # the axis along the photo edge the page runs out of
+        size = bg_w if across == 0 else bg_h
+        if (inside.min() > 15 and (inside[:, 0] < bg_w - 15).all() and (inside[:, 1] < bg_h - 15).all()
+                and (quad[out, across] > 15).all() and (quad[out, across] < size - 15).all()
+                and cv2.isContourConvex(quad.astype(np.int32))):
+            return quad.astype(np.float32)
+    raise RuntimeError("could not place page")
+
+
 def apply_shadow(img, rng):
     h, w = img.shape[:2]
     mask = np.zeros((h, w), np.float32)
@@ -153,22 +212,23 @@ def make_spread(rng):
     return np.clip(spread * shade[None, :, None], 0, 255).astype(np.uint8), kind
 
 
-def make_sample(rng, page=None, kind=None, landscape=False):
+def make_sample(rng, page=None, kind=None, landscape=False, textured=False, off_frame=False):
     if page is None:
         kind = rng.choice(["printed", "handwritten", "form", "diagram"])
         page = make_page(rng, kind)
     portrait = rng.random() < 0.5 and not landscape
     bg_w, bg_h = (1200, 1600) if portrait else (1600, 1200)
-    bg, bg_style = make_background(rng, bg_w, bg_h)
+    bg, bg_style = (make_textured_background if textured else make_background)(rng, bg_w, bg_h)
     rotate_quarter = int(rng.choice([0, 0, 0, 0, 1, 2, 3]))
-    dst = random_destination(rng, page.shape, bg_w, bg_h, rotate_quarter)
+    place = off_frame_destination if off_frame else random_destination
+    dst = place(rng, page.shape, bg_w, bg_h, rotate_quarter)
     ph, pw = page.shape[:2]
     src = np.array([[0, 0], [pw - 1, 0], [pw - 1, ph - 1], [0, ph - 1]], np.float32)
     M = cv2.getPerspectiveTransform(src, dst)
     warped = cv2.warpPerspective(page, M, (bg_w, bg_h)).astype(np.float32)
     alpha = cv2.warpPerspective(np.ones((ph, pw), np.float32), M, (bg_w, bg_h))[:, :, None]
     img = bg.astype(np.float32) * (1 - alpha) + warped * alpha
-    tags = [kind, f"bg_{bg_style}", f"rot{rotate_quarter * 90}"]
+    tags = [kind, f"bg_{bg_style}", f"rot{rotate_quarter * 90}"] + (["off_frame"] if off_frame else [])
 
     if rng.random() < 0.35:
         p1 = dst[rng.integers(0, 4)] + rng.uniform(-150, 150, 2)
@@ -204,6 +264,8 @@ def main():
     parser.add_argument("--blank-fraction", type=float, default=0.0, help="share of empty pages")
     parser.add_argument("--duplicate-fraction", type=float, default=0.0, help="share of re-photographed earlier pages")
     parser.add_argument("--spread-fraction", type=float, default=0.0, help="share of open-book two-page spreads")
+    parser.add_argument("--texture-fraction", type=float, default=0.0, help="share on a busy patterned background")
+    parser.add_argument("--off-frame-fraction", type=float, default=0.0, help="share where the page runs out of the photo")
     args = parser.parse_args()
 
     out = Path(args.out)
@@ -216,19 +278,22 @@ def main():
         name = f"syn_{i:03d}.jpg"
         extra = {}
         draw = rng.random() if specials > 0 else 1.0
+        # drawn only when asked for, so the older data sets are generated exactly as before
+        scene = {"textured": args.texture_fraction > 0 and rng.random() < args.texture_fraction,
+                 "off_frame": args.off_frame_fraction > 0 and rng.random() < args.off_frame_fraction}
         if draw < args.blank_fraction:
-            img, page, dst, tags = make_sample(rng, make_page(rng, "blank"), "blank")
+            img, page, dst, tags = make_sample(rng, make_page(rng, "blank"), "blank", **scene)
         elif draw < args.blank_fraction + args.duplicate_fraction and originals:
             source_name, source_page, source_kind = originals[int(rng.integers(0, len(originals)))]
-            img, page, dst, tags = make_sample(rng, source_page, source_kind)
+            img, page, dst, tags = make_sample(rng, source_page, source_kind, **scene)
             tags.append("duplicate")
             extra["duplicate_of"] = source_name
         elif draw < specials:
             spread, kind = make_spread(rng)
-            img, page, dst, tags = make_sample(rng, spread, kind, landscape=True)
+            img, page, dst, tags = make_sample(rng, spread, kind, landscape=True, **scene)
             tags.append("spread")
         else:
-            img, page, dst, tags = make_sample(rng)
+            img, page, dst, tags = make_sample(rng, **scene)
             originals.append((name, page, tags[0]))
         quality = int(rng.integers(60, 95))
         cv2.imwrite(str(out / name), img, [cv2.IMWRITE_JPEG_QUALITY, quality])
