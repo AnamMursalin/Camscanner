@@ -24,7 +24,8 @@ Run commands from inside the `DocScanner/` folder.
 | `eval/eval_extras.py` | Step 7 evaluation (precision / recall) | `confusion`, `evaluate` |
 | `eval/eval_glare.py` | Step 7b: glare removal before/after | `evaluate`, `region_ssim` |
 | `scanner/session.py` | Step 6: per-page state used by the app (no GUI code) | `Page`, `open_page`, `process`, `restyle`, `rotate`, `set_corners`, `reset_corners`, `export_pdf` |
-| `app.py` | Step 6: desktop app (Tkinter) | `ScannerApp`: `load_paths`, `on_press/on_drag/on_release`, `draw_loupe`, `run_async` |
+| `app.py` | Step 6: desktop app (Tkinter) | `ScannerApp`: `load_paths`, `on_press/on_drag/on_release`, `draw_loupe`, `run_async`, `report` |
+| `widgets.py` | Step 6: look and custom widgets of the app | `LoadingView`, `LampLine`, `Slider`, `FilterStrip`, `PageTray`, `Button` |
 | `scanner/pipeline.py` | Chains all stages together | `scan_image`, `correct_geometry`, `ScanResult` |
 | `scan.py` | Command-line tool | `scan.py scan <file-or-folder> --debug`, `scan.py detect …` |
 | `eval/eval_geometry.py` | Orientation / skew / aspect evaluation | `eval_orientation`, `eval_skew`, `eval_aspect` |
@@ -577,35 +578,38 @@ Outputs: `output/scan/<name>_<mode>.jpg|png`, `output/scan/<NAME>.pdf`, `output/
 
 ### Start it
 ```bash
-python3 app.py                         # empty window, then use "Open images…" or "Open folder…"
+python3 app.py                         # empty window, then use "Add photos" or "Add folder"
 python3 app.py data/synthetic_test     # opens straight away with a folder loaded (good for the demo)
 ```
 
 ### What the window does
 ```
-┌ Open images… Open folder… │ Filter: [Magic Color ▾] │ ⟲ ⟳ │ Auto corners  Whole photo │ ☑ Remove glare ┐   (+ "Adjust" sliders on the right, Step 7b)
-├──────────────┬──────────────────────────────────────┬───────────────────────────────┤
-│ Pages (order)│  Photo with the detected corners     │  Scan preview (chosen mode)   │
-│ 1. page1.jpg │   ● green = automatic                │                               │
-│ 2. page2 ✎   │   ● orange = moved by you            │                               │
-│ ▲ ▼ ✕        │   ● red = page not found             │                               │
-│ Export PDF…  │   drag a ● → magnifier appears       │                               │
-│ □ Searchable │                                      │                               │
-│ Save images… │                                      │                               │
-├──────────────┴──────────────────────────────────────┴───────────────────────────────┤
-│ status: page1.jpg | detected by lines (0.96) | paper A4 | auto-rotated 90° (own) | skew +0.3° | 0.4s │
+┌ Intelligent Document Scanner                                        [Add photos] [Add folder] ┐
+├───────────────┬───────────────────────────┬───────────────────────────┬───────────────────────┤
+│ Pages (3)     │ Photo                     │ Scan                      │ Adjust this page      │
+│ ▌picture      │  ● green = automatic      │  the finished page        │  7 sliders            │
+│ ▌Page 1       │  ● orange = moved by you  │                           │  ☑ Remove glare       │
+│  picture      │  ● red = page not found   │                           │  [Reset][Apply to all]│
+│  Page 2       │  [Find corners]           │  [⟲ Turn left]            │ Export all pages      │
+│               │  [Use whole photo]        │  [⟳ Turn right]           │  □ Searchable text    │
+│ [Up][Down]    ├───────────────────────────┴───────────────────────────┤  [Export PDF]         │
+│ [Remove]      │ filter strip: the current page shown in all 8 filters │  [Save as images]     │
+├───────────────┴───────────────────────────────────────────────────────┴───────────────────────┤
+│ status: page1.jpg | detected by lines (0.96) | paper A4 | auto-rotated 90° (own) | skew +0.3°  │
 ```
-- **List marks:** ⚠ = warning (page not found / orientation uncertain), ✎ = corners edited by hand.
+- **Loading view:** while photos are scanned, the current photo is shown under a moving light with a progress bar, the photo number, the current step and a **Cancel** button. Exports use the same view.
+- **Page notes:** red text = something to check (page not found, orientation uncertain, duplicate), "edited" = corners moved by hand.
 - **Mode switch** re-runs only the enhancement (fast). **Dragging a corner** re-runs geometry + enhancement for that page.
-- **Auto corners** restores the detector's corners; **Whole photo** uses the full image (for pages filling the frame).
-- **⟲ / ⟳** override the automatic orientation if it's ever wrong.
-- **▲ / ▼** reorder pages; the PDF follows this order.
+- **Find corners** restores the detector's corners; **Use whole photo** uses the full image (for pages filling the frame).
+- **Turn left / Turn right** override the automatic orientation if it's ever wrong.
+- **Up / Down** reorder pages; the PDF follows this order.
 
 ### Where in the code
 | Job | Function |
 |---|---|
 | Load files, scan them, report skipped ones | `app.ScannerApp.load_paths` → `session.open_page` + `session.process` |
 | Keep the window responsive | `run_async` (background thread + `after()` polling) |
+| Progress bar | `session.open_pages` calls `progress(fraction, step, image)` → `app.report` stores it → `widgets.LoadingView.render` draws it |
 | Photo ↔ screen coordinates | `to_view`, `to_image` (scale + offset) |
 | Pick up / move / drop a corner | `on_press`, `on_drag`, `on_release` |
 | Magnifier while dragging | `draw_loupe` |
@@ -621,7 +625,8 @@ python3 app.py data/synthetic_test     # opens straight away with a folder loade
   screen = image · s + offset, image = (screen − offset) / s. Corners are stored in **full-resolution photo pixels**, so dragging on a small preview still gives a precise full-quality warp.
 - **Nearest-corner picking.** On mouse press, compute the distance to all 4 handles and pick the closest within 28 px.
 - **Magnifier (loupe).** Crops a small region of the *original* photo around the cursor, enlarges it 4× with **nearest-neighbour interpolation** (shows the real pixels without blurring) and draws a red crosshair. It's placed on the side away from the cursor so it never covers the point being placed.
-- **Why a background thread?** Tkinter can only redraw when its event loop runs. A 1–2 s scan on the main thread would freeze the window; running it on a worker thread and checking every 40 ms with `after()` keeps the UI alive (the cursor shows "busy").
+- **Why a background thread?** Tkinter can only redraw when its event loop runs. A 1–2 s scan on the main thread would freeze the window; running it on a worker thread and checking every 33 ms with `after()` keeps the UI alive.
+- **How does the progress bar know the percentage?** It shows real work, not a timer: progress = (photos finished + fraction of the current photo) / total photos. Inside one photo the steps count as reading 0%, finding edges 10%, straightening 50%, cleaning 80%. These weights are estimates. The worker only stores the numbers; the window reads them, because Tkinter is not thread-safe.
 - **Mode change is cheap** because `Page.straight` (the geometry-corrected page) is cached; only `enhance()` runs again.
 - **Originals are never modified**: export uses `save_image(..., protected=[originals])`.
 
@@ -641,17 +646,18 @@ python3 app.py data/synthetic_test     # opens straight away with a folder loade
 | "Make the corner handles bigger" | `HANDLE_RADIUS = 14` in `app.py` |
 | "Stronger magnifier" | `LOUPE_ZOOM = 6` |
 | "Default to black & white" | `self.mode = tk.StringVar(value="bw")` in `ScannerApp.__init__` |
+| "Change the app's colours" | the theme constants at the top of `widgets.py` (`BED`, `CASE`, `LAMP`, …) |
 | "Change handle colours" | `COLOR_AUTO`, `COLOR_MANUAL`, `COLOR_MISSING` |
 | "Where does a drag become a new scan?" | `on_release` → `session.set_corners` → `reprocess` |
 | "Show me the corner coordinates" | `print(self.page().corners)` inside `on_release` |
 
 ### Live demo script (about 2 minutes)
-1. `python3 app.py` → **Open folder…** → choose a folder of your photos (include one non-image file to show error reporting).
+1. `python3 app.py` → **Add folder** → choose a folder of your photos (include one non-image file to show error reporting).
 2. Click through pages: point out the status bar (method, confidence, paper, rotation, skew).
 3. Pick a page where the corners are slightly off (e.g. `syn_018`), **drag a corner** and show the magnifier and the orange outline.
 4. Switch **Colour → Grayscale → B&W** on a shadowed page: the shadow disappears.
-5. Use **⟳** on a page and **▲/▼** to reorder.
-6. Tick **Searchable PDF**, click **Export PDF…**, open the PDF and use Ctrl+F to find a word.
+5. Use **Turn right** on a page and **Up/Down** to reorder.
+6. Tick **Searchable text (OCR)**, click **Export PDF**, open the PDF and use Ctrl+F to find a word.
 
 ### Try it yourself
 1. Run `python3 app.py data/synthetic_test` and drag corners on a few pages; notice that the preview updates after you release.
@@ -765,7 +771,7 @@ Failure analysis:
 
 ### Try it yourself
 1. `python3 scan.py scan data/extras_test --mode gray --pdf book.pdf --out output/try7` and open `output/try7/report.csv`. Find the `blank`, `duplicate_of`, `part` and `sharpness` columns.
-2. `python3 app.py data/extras_test` and look for the "(left)/(right)", "[blank]" and "[same as N]" labels.
+2. `python3 app.py data/extras_test` and look for the "left half/right half", "blank" and "same as N" notes.
 3. Set `BLUR_THRESHOLD = 0.2` and run `python3 eval/eval_extras.py data/extras_test`. Watch the blur false positives appear. Set it back to 0.135.
 
 ---
@@ -781,7 +787,7 @@ Failure analysis:
 python3 scan.py scan <in> --mode magic --pdf out.pdf
 python3 scan.py scan <in> --mode color --gamma 1.4 --whiten 40 --sharpness 30
 python3 scan.py scan <in> --no-glare-fix        # only warn about glare
-python3 app.py                                  # "Filter:" list, "Remove glare" tick box, "Adjust" panel
+python3 app.py                                  # filter strip, "Remove glare" tick box, "Adjust this page" panel
 ```
 
 ### Where in the code
@@ -795,7 +801,7 @@ python3 app.py                                  # "Filter:" list, "Remove glare"
 | Slider ranges | `config.ADJUST_RANGES` (the CLI options and the app's sliders are both built from it) |
 | Glare mask | `quality.glare_spots`, `glare_mask` |
 | Glare removal | `enhance.remove_glare`, called by `pipeline.fix_glare` |
-| App controls | `app.py`: `build_adjust_panel`, `on_adjust`, `adjust_all`, `on_filter_pick`, `on_glare_toggle` |
+| App controls | `app.py`: `build_adjust_panel`, `widgets.Slider`, `widgets.FilterStrip`, `on_adjust`, `adjust_all`, `on_filter_pick`, `on_glare_toggle` |
 | Export with sliders | `session.final_image` |
 
 ### Concepts and maths

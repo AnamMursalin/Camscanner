@@ -13,6 +13,8 @@ Desktop app:
 ```bash
 python3 app.py [image-or-folder]
 ```
+While photos load, the app shows the photo being scanned, the current step and a progress bar with a Cancel button.
+
 Command line:
 ```bash
 python3 scan.py scan <image-or-folder> --mode magic --pdf scans.pdf [--searchable] [--debug]
@@ -21,7 +23,7 @@ python3 scan.py detect <image-or-folder> --out output/detect --debug
 ```
 Filters (`--mode`): `original`, `auto` (Auto Enhance), `magic` (Magic Color), `color` (Clean Colour, the default), `gray`, `bw` (Black & White), `lighten`, `darken`.
 
-Manual adjustments, applied after the filter: `--brightness`, `--contrast`, `--exposure`, `--gamma`, `--saturation`, `--sharpness`, `--whiten` (run `python3 scan.py scan --help` for ranges). In the app they are the sliders in the "Adjust" panel.
+Manual adjustments, applied after the filter: `--brightness`, `--contrast`, `--exposure`, `--gamma`, `--saturation`, `--sharpness`, `--whiten` (run `python3 scan.py scan --help` for ranges). In the app they are the sliders in the "Adjust this page" panel.
 
 Glare spots are removed automatically; `--no-glare-fix` (or unticking "Remove glare" in the app) only warns instead.
 

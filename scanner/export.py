@@ -42,9 +42,11 @@ def searchable_page(image, dpi):
     return fitz.open("pdf", pdf_bytes)
 
 
-def write_pdf(ordered_pages, out_path, searchable=False):
+def write_pdf(ordered_pages, out_path, searchable=False, progress=None):
     doc = fitz.open()
-    for image, paper in ordered_pages:
+    for number, (image, paper) in enumerate(ordered_pages, 1):
+        if progress:
+            progress((number - 1) / len(ordered_pages), f"Writing page {number} of {len(ordered_pages)}", image)
         width, height = page_size_points(image, paper)
         if searchable:
             # Tesseract sizes the page as pixels / dpi, so this dpi makes it exactly the paper width
